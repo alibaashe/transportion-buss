@@ -26,6 +26,8 @@ import '../widgets/shimmers.dart';
 import 'set_location_on_map_screen.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ezbus/gui/widgets/direction_positioned.dart';
+import 'package:ezbus/gui/widgets/service_widget.dart';
+import 'package:ezbus/model/service.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({Key? key}) : super(key: key);
@@ -306,9 +308,51 @@ class HomeTabState extends State<HomeTab> {
     );
   }
 
+  Widget _displayServicesSection() {
+    final List<Service> services = [
+      Service(name: 'Baja', subtitle: 'Quick rides', icon: Icons.motorcycle),
+      Service(name: 'Taxi', subtitle: 'Comfortable travel', icon: Icons.local_taxi),
+      Service(name: 'Bus', subtitle: 'Affordable transport', icon: Icons.directions_bus, isSelected: true),
+      Service(name: 'VIP BUS', subtitle: 'Executive travel', icon: Icons.directions_bus),
+      Service(name: 'Delivery', subtitle: 'Fast delivery', icon: Icons.delivery_dining),
+      Service(name: 'Parcel', subtitle: 'Send packages', icon: Icons.card_giftcard),
+      Service(name: 'Gas', subtitle: 'Fuel delivery', icon: Icons.local_gas_station),
+      Service(name: 'Food', subtitle: 'Order meals', icon: Icons.fastfood),
+    ];
+
+    return Padding(
+      padding: const EdgeInsets.all(15.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Services",
+            style: AppTheme.textDarkBlueLarge,
+          ),
+          SizedBox(height: 10.h),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 1.5,
+            ),
+            itemCount: services.length,
+            itemBuilder: (context, index) {
+              return ServiceWidget(service: services[index]);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _displayAllSections(ThisApplicationViewModel thisAppModel) {
     var items = <Widget>[];
     items.add(_displayTop());
+    items.add(_displayServicesSection());
     //items.add(SearchBar(searchType: 0));
     //items.add(_displayEndingSoonPostsSection());
     items.add(_displayFavoritesSection(thisAppModel));
